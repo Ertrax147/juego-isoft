@@ -10,12 +10,15 @@ const RANKING_STYLE = {
 
 export default class RankingScene extends Phaser.Scene {
 
-    private api: GamePlatformAPI = new GamePlatformAPI();
+    // MODIFICADO: Definimos solo la propiedad, no instanciamos con 'new'
+    private api: GamePlatformAPI;
     private leaderboardData: LeaderboardEntry[] = [];
     private playerScore: number | null = null;
 
     constructor() {
         super({ key: 'RankingScene' });
+        // MODIFICADO: Asignamos la instancia global creada en main.ts
+        this.api = (window as any).gameApi;
     }
 
     preload() {
@@ -41,6 +44,7 @@ export default class RankingScene extends Phaser.Scene {
         }).setOrigin(0.5);
 
         try {
+            // Aquí this.api ya tiene el token y gameId correctos
             this.leaderboardData = await this.api.getLeaderboard();
             console.log("Leaderboard Data:", this.leaderboardData);
 

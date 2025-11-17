@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 
 import MusicScene from './musicScene';
+// Importamos la clase solo como TIPO, ya no la instanciamos aquí directamente
 import { GamePlatformAPI } from '../api-connection/GamePlatformAPI'; 
 
 import type { FinalGameStats } from '../game-managers/StatsManager'; 
@@ -12,10 +13,13 @@ interface GameStatsData {
 export default class GameOverScene extends Phaser.Scene {
 
     private gameStats!: FinalGameStats; 
-    private api: GamePlatformAPI = new GamePlatformAPI();
+    // MODIFICADO: No hacemos 'new' aquí, solo definimos el tipo
+    private api: GamePlatformAPI;
 
     constructor() {
         super({ key: 'GameOverScene' });
+        // MODIFICADO: Recuperamos la API que iniciamos en main.ts
+        this.api = (window as any).gameApi;
     }
 
     init(data: GameStatsData) {
@@ -134,6 +138,7 @@ export default class GameOverScene extends Phaser.Scene {
         };
 
         try {
+            // Usamos this.api que ahora apunta a la instancia global autenticada
             await this.api.updateSession(payload);
             console.log("Score and session updated successfully.");
         } catch (e) {
